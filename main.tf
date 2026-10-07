@@ -33,10 +33,37 @@ module "database" {
 
 }
 
-
 module "iam" {
   source = "./modules/iam"
 
   name_prefix   = local.name_prefix
   db_secret_arn = module.database.secret_arn
 }
+
+module "acm_alb" {
+  source = "./modules/acm"
+
+  domain_name = var.domain_name
+
+}
+
+module "acm_cloudfront" {
+  source = "./modules/acm"
+
+  providers = {
+    aws = aws.us_east_1
+  }
+
+  domain_name = var.domain_name
+}
+
+module "alb" {
+  source = "./modules/alb"
+
+  name_prefix       = local.name_prefix
+  vpc_id            = module.network.vpc_id
+  public_subnet_ids = module.network.public_subnet_ids
+  alb_sg_id         = module.security.alb_sg_id
+  certificate_arn   = module.acm_alb.certificate_arn
+}
+
