@@ -67,3 +67,15 @@ module "alb" {
   certificate_arn   = module.acm_alb.certificate_arn
 }
 
+module "compute" {
+  source = "./modules/compute"
+
+  name_prefix           = local.name_prefix
+  aws_region            = var.aws_region
+  app_sg_id             = module.security.app_sg_id
+  instance_profile_name = module.iam.instance_profile_name
+  db_endpoint           = module.database.endpoint
+  db_name               = module.database.db_name
+  db_secret_arn         = module.database.secret_arn
+
+}

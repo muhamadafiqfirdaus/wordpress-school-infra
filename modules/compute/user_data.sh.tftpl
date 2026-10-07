@@ -1,0 +1,50 @@
+#!/bin/bash
+set -euxo pipefail
+
+dnf install -y httpd php php-mysqlnd php-gd php-mbstring php-xml jq
+
+mkdir -p /etc/wordpress
+aws secretsmanager get-secret-value \
+--secret-id "${db_secret_arn}" \
+--region "${aws_region}" \
+--query SecretString \
+--output text > /etc/wordpress/db.json
+chown root:apache /etc/wordpress/db.json
+chmod 640 /etc/wordpress/db.json
+
+curl -sSL https://wordpress.org/latest.tar.gz -o /tmp/wordpress.tar.gz
+tar -xzf /tmp/wordpress.tar.gz -C /tmp
+cp -r /tmp/wordpress/* /var/www/html/
+
+cat > /var/www/html/wp-config.php <<'EOF'
+<?php
+$db = json_decode(file_get_contents('/etc/wordpress/db.json'), true);
+
+define('DB_NAME', '${db_name}');
+define('DB_USER', $db['username']);
+define('DB_PASSWORD', $db['password']);
+define('DB_HOST', '${db_endpoint}');
+define('DB_CHARSET', 'utf8mb4');
+define('DB_COLLATE', '');
+
+if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') {
+  $_SERVER['HTTPS'] = 'on';
+}
+
+$table_prefix = 'wp_';
+EOF
+
+curl -sSL https://api.wordpress.org/secret-key/1.1/salt/ >> /var/www/html/wp-config.php
+
+cat >> /var/www/html/wp-config.php <<'EOF'
+
+if (!defined('ABSPATH')) {
+  define('ABSPATH', __DIR__ . '/');
+}
+require_once ABSPATH . 'wp-settings.php';
+EOF
+
+chown -R apache:apache /var/www/html
+
+systemctl enable --now php-fpm
+systemctl enable --now httpd
