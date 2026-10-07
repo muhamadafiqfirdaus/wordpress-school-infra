@@ -32,3 +32,11 @@ module "database" {
 
 
 }
+
+
+module "iam" {
+  source = "./modules/iam"
+
+  name_prefix   = local.name_prefix
+  db_secret_arn = module.database.secret_arn
+}
