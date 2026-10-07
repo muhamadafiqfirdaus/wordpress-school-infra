@@ -22,3 +22,13 @@ module "security" {
   name_prefix = local.name_prefix
   vpc_id      = module.network.vpc_id
 }
+
+module "database" {
+  source = "./modules/database"
+
+  name_prefix   = local.name_prefix
+  db_subnet_ids = module.network.db_subnet_ids
+  db_sg_id      = module.security.db_sg_id
+
+
+}
