@@ -77,5 +77,7 @@ module "compute" {
   db_endpoint           = module.database.endpoint
   db_name               = module.database.db_name
   db_secret_arn         = module.database.secret_arn
+  app_subnet_ids        = module.network.app_subnet_ids
+  target_group_arn      = module.alb.target_group_arn
 
 }

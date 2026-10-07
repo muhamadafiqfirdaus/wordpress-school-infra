@@ -38,3 +38,25 @@ variable "db_secret_arn" {
   description = "ARN of the secret in AWS Secrets Manager"
   type        = string
 }
+
+variable "app_subnet_ids" {
+  description = "IDs of the private app subnets the WordPress servers run in"
+  type        = list(string)
+}
+
+variable "target_group_arn" {
+  description = "ARN of the target group for the load balancer"
+  type        = string
+}
+
+variable "min_size" {
+  description = "Minimum number of EC2 instances in the auto scaling group"
+  type        = number
+  default     = 1
+}
+
+variable "max_size" {
+  description = "Maximum number of EC2 instances in the auto scaling group"
+  type        = number
+  default     = 4
+}
