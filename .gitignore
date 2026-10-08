@@ -2,4 +2,4 @@
 *.tfstate
 *.tfstate.*
 *.tfplan
-crash.log
+crash.logplan.json
