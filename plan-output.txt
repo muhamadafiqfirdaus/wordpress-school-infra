@@ -1,0 +1,1638 @@
+module.compute.data.aws_ami.al2023: Reading...
+module.network.data.aws_availability_zones.available: Reading...
+module.security.data.aws_ec2_managed_prefix_list.cloudfront: Reading...
+module.cdn.data.aws_cloudfront_origin_request_policy.all_viewer: Reading...
+module.iam.data.aws_iam_policy_document.ec2_assume_role: Reading...
+module.cdn.data.aws_cloudfront_cache_policy.disabled: Reading...
+module.iam.data.aws_iam_policy_document.ec2_assume_role: Read complete after 0s [id=2851119427]
+module.cdn.data.aws_cloudfront_cache_policy.optimized: Reading...
+module.network.data.aws_availability_zones.available: Read complete after 1s [id=ap-southeast-1]
+module.security.data.aws_ec2_managed_prefix_list.cloudfront: Read complete after 1s [id=pl-31a34658]
+module.compute.data.aws_ami.al2023: Read complete after 1s [id=ami-01a395a37625fb28c]
+module.cdn.data.aws_cloudfront_origin_request_policy.all_viewer: Read complete after 2s [id=216adef6-5c7f-47e4-b989-5492eafa07d3]
+module.cdn.data.aws_cloudfront_cache_policy.optimized: Read complete after 2s [id=658327ea-f89d-4fab-a63d-7e88639e58f6]
+module.cdn.data.aws_cloudfront_cache_policy.disabled: Read complete after 2s [id=4135ea2d-6df8-44a3-9df3-4b5a84be39ad]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # module.acm_alb.aws_acm_certificate.this will be created
+  + resource "aws_acm_certificate" "this" {
+      + arn                       = (known after apply)
+      + domain_name               = "school.example.com"
+      + domain_validation_options = [
+          + {
+              + domain_name           = "school.example.com"
+              + resource_record_name  = (known after apply)
+              + resource_record_type  = (known after apply)
+              + resource_record_value = (known after apply)
+            },
+        ]
+      + id                        = (known after apply)
+      + key_algorithm             = (known after apply)
+      + not_after                 = (known after apply)
+      + not_before                = (known after apply)
+      + pending_renewal           = (known after apply)
+      + private_key_wo            = (write-only attribute)
+      + region                    = "ap-southeast-1"
+      + renewal_eligibility       = (known after apply)
+      + renewal_summary           = (known after apply)
+      + status                    = (known after apply)
+      + subject_alternative_names = [
+          + "school.example.com",
+        ]
+      + tags                      = {
+          + "Name" = "school.example.com"
+        }
+      + tags_all                  = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school.example.com"
+          + "Project"     = "school-web"
+        }
+      + type                      = (known after apply)
+      + validation_emails         = (known after apply)
+      + validation_method         = "DNS"
+
+      + options (known after apply)
+    }
+
+  # module.acm_cloudfront.aws_acm_certificate.this will be created
+  + resource "aws_acm_certificate" "this" {
+      + arn                       = (known after apply)
+      + domain_name               = "school.example.com"
+      + domain_validation_options = [
+          + {
+              + domain_name           = "school.example.com"
+              + resource_record_name  = (known after apply)
+              + resource_record_type  = (known after apply)
+              + resource_record_value = (known after apply)
+            },
+        ]
+      + id                        = (known after apply)
+      + key_algorithm             = (known after apply)
+      + not_after                 = (known after apply)
+      + not_before                = (known after apply)
+      + pending_renewal           = (known after apply)
+      + private_key_wo            = (write-only attribute)
+      + region                    = "us-east-1"
+      + renewal_eligibility       = (known after apply)
+      + renewal_summary           = (known after apply)
+      + status                    = (known after apply)
+      + subject_alternative_names = [
+          + "school.example.com",
+        ]
+      + tags                      = {
+          + "Name" = "school.example.com"
+        }
+      + tags_all                  = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school.example.com"
+          + "Project"     = "school-web"
+        }
+      + type                      = (known after apply)
+      + validation_emails         = (known after apply)
+      + validation_method         = "DNS"
+
+      + options (known after apply)
+    }
+
+  # module.alb.aws_lb.this will be created
+  + resource "aws_lb" "this" {
+      + arn                                                          = (known after apply)
+      + arn_suffix                                                   = (known after apply)
+      + client_keep_alive                                            = 3600
+      + desync_mitigation_mode                                       = "defensive"
+      + dns_name                                                     = (known after apply)
+      + drop_invalid_header_fields                                   = true
+      + enable_deletion_protection                                   = false
+      + enable_http2                                                 = true
+      + enable_prefix_for_ipv6_source_nat                            = (known after apply)
+      + enable_tls_version_and_cipher_suite_headers                  = false
+      + enable_waf_fail_open                                         = false
+      + enable_xff_client_port                                       = false
+      + enable_zonal_shift                                           = false
+      + enforce_security_group_inbound_rules_on_private_link_traffic = (known after apply)
+      + id                                                           = (known after apply)
+      + idle_timeout                                                 = 60
+      + internal                                                     = false
+      + ip_address_type                                              = (known after apply)
+      + load_balancer_type                                           = "application"
+      + name                                                         = "school-web-prod-alb"
+      + name_prefix                                                  = (known after apply)
+      + preserve_host_header                                         = false
+      + region                                                       = "ap-southeast-1"
+      + secondary_ips_auto_assigned_per_subnet                       = (known after apply)
+      + security_groups                                              = (known after apply)
+      + subnets                                                      = (known after apply)
+      + tags                                                         = {
+          + "Name" = "school-web-prod-alb"
+        }
+      + tags_all                                                     = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-alb"
+          + "Project"     = "school-web"
+        }
+      + vpc_id                                                       = (known after apply)
+      + xff_header_processing_mode                                   = "append"
+      + zone_id                                                      = (known after apply)
+
+      + subnet_mapping (known after apply)
+    }
+
+  # module.alb.aws_lb_listener.https will be created
+  + resource "aws_lb_listener" "https" {
+      + arn                                                                   = (known after apply)
+      + certificate_arn                                                       = (known after apply)
+      + id                                                                    = (known after apply)
+      + load_balancer_arn                                                     = (known after apply)
+      + port                                                                  = 443
+      + protocol                                                              = "HTTPS"
+      + region                                                                = "ap-southeast-1"
+      + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+      + routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+      + routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+      + routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+      + routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+      + routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+      + routing_http_response_access_control_max_age_header_value             = (known after apply)
+      + routing_http_response_content_security_policy_header_value            = (known after apply)
+      + routing_http_response_server_enabled                                  = (known after apply)
+      + routing_http_response_strict_transport_security_header_value          = (known after apply)
+      + routing_http_response_x_content_type_options_header_value             = (known after apply)
+      + routing_http_response_x_frame_options_header_value                    = (known after apply)
+      + ssl_policy                                                            = "ELBSecurityPolicy-TLS13-1-2-2021-06"
+      + tags_all                                                              = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "school-web"
+        }
+      + tcp_idle_timeout_seconds                                              = (known after apply)
+
+      + default_action {
+          + order            = (known after apply)
+          + target_group_arn = (known after apply)
+          + type             = "forward"
+        }
+
+      + mutual_authentication (known after apply)
+    }
+
+  # module.alb.aws_lb_target_group.app will be created
+  + resource "aws_lb_target_group" "app" {
+      + arn                                = (known after apply)
+      + arn_suffix                         = (known after apply)
+      + connection_termination             = (known after apply)
+      + deregistration_delay               = "300"
+      + id                                 = (known after apply)
+      + ip_address_type                    = (known after apply)
+      + lambda_multi_value_headers_enabled = false
+      + load_balancer_arns                 = (known after apply)
+      + load_balancing_algorithm_type      = (known after apply)
+      + load_balancing_anomaly_mitigation  = (known after apply)
+      + load_balancing_cross_zone_enabled  = (known after apply)
+      + name                               = "school-web-prod-tg"
+      + name_prefix                        = (known after apply)
+      + port                               = 80
+      + preserve_client_ip                 = (known after apply)
+      + protocol                           = "HTTP"
+      + protocol_version                   = (known after apply)
+      + proxy_protocol_v2                  = false
+      + region                             = "ap-southeast-1"
+      + slow_start                         = 0
+      + tags                               = {
+          + "Name" = "school-web-prod-tg"
+        }
+      + tags_all                           = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-tg"
+          + "Project"     = "school-web"
+        }
+      + target_type                        = "instance"
+      + vpc_id                             = (known after apply)
+
+      + health_check {
+          + enabled             = true
+          + healthy_threshold   = 3
+          + interval            = 30
+          + matcher             = "200-399"
+          + path                = "/"
+          + port                = "traffic-port"
+          + protocol            = "HTTP"
+          + timeout             = 5
+          + unhealthy_threshold = 3
+        }
+
+      + stickiness (known after apply)
+
+      + target_failover (known after apply)
+
+      + target_group_health (known after apply)
+
+      + target_health_state (known after apply)
+    }
+
+  # module.cdn.aws_cloudfront_distribution.this will be created
+  + resource "aws_cloudfront_distribution" "this" {
+      + aliases                         = [
+          + "school.example.com",
+        ]
+      + arn                             = (known after apply)
+      + caller_reference                = (known after apply)
+      + comment                         = "school-web-prod WordPress"
+      + continuous_deployment_policy_id = (known after apply)
+      + domain_name                     = (known after apply)
+      + enabled                         = true
+      + etag                            = (known after apply)
+      + hosted_zone_id                  = (known after apply)
+      + http_version                    = "http2"
+      + id                              = (known after apply)
+      + in_progress_validation_batches  = (known after apply)
+      + is_ipv6_enabled                 = true
+      + last_modified_time              = (known after apply)
+      + logging_v1_enabled              = (known after apply)
+      + price_class                     = "PriceClass_200"
+      + retain_on_delete                = false
+      + staging                         = false
+      + status                          = (known after apply)
+      + tags                            = {
+          + "Name" = "school-web-prod-cdn"
+        }
+      + tags_all                        = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-cdn"
+          + "Project"     = "school-web"
+        }
+      + trusted_key_groups              = (known after apply)
+      + trusted_signers                 = (known after apply)
+      + wait_for_deployment             = true
+
+      + default_cache_behavior {
+          + allowed_methods          = [
+              + "DELETE",
+              + "GET",
+              + "HEAD",
+              + "OPTIONS",
+              + "PATCH",
+              + "POST",
+              + "PUT",
+            ]
+          + cache_policy_id          = "4135ea2d-6df8-44a3-9df3-4b5a84be39ad"
+          + cached_methods           = [
+              + "GET",
+              + "HEAD",
+            ]
+          + compress                 = true
+          + default_ttl              = (known after apply)
+          + max_ttl                  = (known after apply)
+          + min_ttl                  = 0
+          + origin_request_policy_id = "216adef6-5c7f-47e4-b989-5492eafa07d3"
+          + target_origin_id         = "alb"
+          + trusted_key_groups       = (known after apply)
+          + trusted_signers          = (known after apply)
+          + viewer_protocol_policy   = "redirect-to-https"
+
+          + grpc_config (known after apply)
+        }
+
+      + ordered_cache_behavior {
+          + allowed_methods          = [
+              + "GET",
+              + "HEAD",
+            ]
+          + cache_policy_id          = "658327ea-f89d-4fab-a63d-7e88639e58f6"
+          + cached_methods           = [
+              + "GET",
+              + "HEAD",
+            ]
+          + compress                 = true
+          + default_ttl              = (known after apply)
+          + max_ttl                  = (known after apply)
+          + min_ttl                  = 0
+          + origin_request_policy_id = "216adef6-5c7f-47e4-b989-5492eafa07d3"
+          + path_pattern             = "/wp-content/*"
+          + target_origin_id         = "alb"
+          + viewer_protocol_policy   = "redirect-to-https"
+
+          + grpc_config (known after apply)
+        }
+      + ordered_cache_behavior {
+          + allowed_methods          = [
+              + "GET",
+              + "HEAD",
+            ]
+          + cache_policy_id          = "658327ea-f89d-4fab-a63d-7e88639e58f6"
+          + cached_methods           = [
+              + "GET",
+              + "HEAD",
+            ]
+          + compress                 = true
+          + default_ttl              = (known after apply)
+          + max_ttl                  = (known after apply)
+          + min_ttl                  = 0
+          + origin_request_policy_id = "216adef6-5c7f-47e4-b989-5492eafa07d3"
+          + path_pattern             = "/wp-includes/*"
+          + target_origin_id         = "alb"
+          + viewer_protocol_policy   = "redirect-to-https"
+
+          + grpc_config (known after apply)
+        }
+
+      + origin {
+          + connection_attempts         = 3
+          + connection_timeout          = 10
+          + domain_name                 = (known after apply)
+          + origin_id                   = "alb"
+          + response_completion_timeout = (known after apply)
+            # (2 unchanged attributes hidden)
+
+          + custom_origin_config {
+              + http_port                = 80
+              + https_port               = 443
+              + origin_keepalive_timeout = 5
+              + origin_protocol_policy   = "https-only"
+              + origin_read_timeout      = 30
+              + origin_ssl_protocols     = [
+                  + "TLSv1.2",
+                ]
+                # (1 unchanged attribute hidden)
+            }
+        }
+
+      + restrictions {
+          + geo_restriction {
+              + locations        = (known after apply)
+              + restriction_type = "none"
+            }
+        }
+
+      + viewer_certificate {
+          + acm_certificate_arn      = (known after apply)
+          + minimum_protocol_version = "TLSv1.2_2021"
+          + ssl_support_method       = "sni-only"
+        }
+    }
+
+  # module.compute.aws_autoscaling_group.app will be created
+  + resource "aws_autoscaling_group" "app" {
+      + arn                              = (known after apply)
+      + availability_zones               = (known after apply)
+      + default_cooldown                 = (known after apply)
+      + desired_capacity                 = (known after apply)
+      + force_delete                     = false
+      + force_delete_warm_pool           = false
+      + health_check_grace_period        = 300
+      + health_check_type                = "ELB"
+      + id                               = (known after apply)
+      + ignore_failed_scaling_activities = false
+      + load_balancers                   = (known after apply)
+      + max_size                         = 4
+      + metrics_granularity              = "1Minute"
+      + min_size                         = 1
+      + name                             = (known after apply)
+      + name_prefix                      = "school-web-prod-app-asg"
+      + predicted_capacity               = (known after apply)
+      + protect_from_scale_in            = false
+      + region                           = "ap-southeast-1"
+      + service_linked_role_arn          = (known after apply)
+      + target_group_arns                = (known after apply)
+      + vpc_zone_identifier              = (known after apply)
+      + wait_for_capacity_timeout        = "10m"
+      + warm_pool_size                   = (known after apply)
+
+      + availability_zone_distribution (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + instance_lifecycle_policy (known after apply)
+
+      + launch_template {
+          + id      = (known after apply)
+          + name    = (known after apply)
+          + version = "$Latest"
+        }
+
+      + mixed_instances_policy (known after apply)
+
+      + traffic_source (known after apply)
+    }
+
+  # module.compute.aws_autoscaling_policy.scale_in will be created
+  + resource "aws_autoscaling_policy" "scale_in" {
+      + adjustment_type         = "ChangeInCapacity"
+      + arn                     = (known after apply)
+      + autoscaling_group_name  = (known after apply)
+      + cooldown                = 300
+      + enabled                 = true
+      + id                      = (known after apply)
+      + metric_aggregation_type = (known after apply)
+      + name                    = "school-web-prod-scale-in"
+      + policy_type             = "SimpleScaling"
+      + region                  = "ap-southeast-1"
+      + scaling_adjustment      = -1
+    }
+
+  # module.compute.aws_autoscaling_policy.scale_out will be created
+  + resource "aws_autoscaling_policy" "scale_out" {
+      + adjustment_type         = "ChangeInCapacity"
+      + arn                     = (known after apply)
+      + autoscaling_group_name  = (known after apply)
+      + cooldown                = 300
+      + enabled                 = true
+      + id                      = (known after apply)
+      + metric_aggregation_type = (known after apply)
+      + name                    = "school-web-prod-scale-out"
+      + policy_type             = "SimpleScaling"
+      + region                  = "ap-southeast-1"
+      + scaling_adjustment      = 1
+    }
+
+  # module.compute.aws_cloudwatch_metric_alarm.cpu_high will be created
+  + resource "aws_cloudwatch_metric_alarm" "cpu_high" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_description                     = "Average CPU above 80% for 30 minutes: add one server"
+      + alarm_name                            = "school-web-prod-cpu-high"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 6
+      + id                                    = (known after apply)
+      + metric_name                           = "CPUUtilization"
+      + namespace                             = "AWS/EC2"
+      + period                                = 300
+      + region                                = "ap-southeast-1"
+      + statistic                             = "Average"
+      + tags_all                              = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "school-web"
+        }
+      + threshold                             = 80
+      + treat_missing_data                    = "missing"
+    }
+
+  # module.compute.aws_cloudwatch_metric_alarm.cpu_low will be created
+  + resource "aws_cloudwatch_metric_alarm" "cpu_low" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_description                     = "Average CPU below 40% for 30 minutes: remove one server"
+      + alarm_name                            = "school-web-prod-cpu-low"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "LessThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 6
+      + id                                    = (known after apply)
+      + metric_name                           = "CPUUtilization"
+      + namespace                             = "AWS/EC2"
+      + period                                = 300
+      + region                                = "ap-southeast-1"
+      + statistic                             = "Average"
+      + tags_all                              = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "school-web"
+        }
+      + threshold                             = 40
+      + treat_missing_data                    = "missing"
+    }
+
+  # module.compute.aws_launch_template.app will be created
+  + resource "aws_launch_template" "app" {
+      + arn                    = (known after apply)
+      + default_version        = (known after apply)
+      + id                     = (known after apply)
+      + image_id               = "ami-01a395a37625fb28c"
+      + instance_type          = "t3.micro"
+      + latest_version         = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = "school-web-prod-app-"
+      + region                 = "ap-southeast-1"
+      + tags_all               = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "school-web"
+        }
+      + user_data              = (known after apply)
+      + vpc_security_group_ids = (known after apply)
+
+      + block_device_mappings {
+          + device_name = "/dev/xvda"
+
+          + ebs {
+              + delete_on_termination      = "true"
+              + encrypted                  = "true"
+              + iops                       = (known after apply)
+              + throughput                 = (known after apply)
+              + volume_initialization_rate = (known after apply)
+              + volume_size                = 20
+              + volume_type                = "gp3"
+            }
+        }
+
+      + iam_instance_profile {
+          + name = "school-web-prod-app-instance-profile"
+        }
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = (known after apply)
+          + http_put_response_hop_limit = (known after apply)
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + tag_specifications {
+          + resource_type = "instance"
+          + tags          = {
+              + "Name" = "school-web-prod-app"
+            }
+        }
+    }
+
+  # module.database.aws_db_instance.this will be created
+  + resource "aws_db_instance" "this" {
+      + address                               = (known after apply)
+      + allocated_storage                     = 20
+      + apply_immediately                     = false
+      + arn                                   = (known after apply)
+      + auto_minor_version_upgrade            = true
+      + availability_zone                     = (known after apply)
+      + backup_retention_period               = 7
+      + backup_target                         = (known after apply)
+      + backup_window                         = (known after apply)
+      + ca_cert_identifier                    = (known after apply)
+      + character_set_name                    = (known after apply)
+      + copy_tags_to_snapshot                 = true
+      + database_insights_mode                = (known after apply)
+      + db_name                               = "wordpress"
+      + db_subnet_group_name                  = "school-web-prod-db-subnet-group"
+      + dedicated_log_volume                  = false
+      + delete_automated_backups              = true
+      + deletion_protection                   = true
+      + domain_fqdn                           = (known after apply)
+      + endpoint                              = (known after apply)
+      + engine                                = "mysql"
+      + engine_lifecycle_support              = (known after apply)
+      + engine_version                        = "8.4"
+      + engine_version_actual                 = (known after apply)
+      + final_snapshot_identifier             = "school-web-prod-mysql-final"
+      + hosted_zone_id                        = (known after apply)
+      + id                                    = (known after apply)
+      + identifier                            = "school-web-prod-mysql"
+      + identifier_prefix                     = (known after apply)
+      + instance_class                        = "db.t3.micro"
+      + iops                                  = (known after apply)
+      + kms_key_id                            = (known after apply)
+      + latest_restorable_time                = (known after apply)
+      + license_model                         = (known after apply)
+      + listener_endpoint                     = (known after apply)
+      + maintenance_window                    = (known after apply)
+      + manage_master_user_password           = true
+      + master_user_secret                    = (known after apply)
+      + master_user_secret_kms_key_id         = (known after apply)
+      + monitoring_interval                   = 0
+      + monitoring_role_arn                   = (known after apply)
+      + multi_az                              = true
+      + nchar_character_set_name              = (known after apply)
+      + network_type                          = (known after apply)
+      + option_group_name                     = (known after apply)
+      + parameter_group_name                  = (known after apply)
+      + password_wo                           = (write-only attribute)
+      + performance_insights_enabled          = false
+      + performance_insights_kms_key_id       = (known after apply)
+      + performance_insights_retention_period = (known after apply)
+      + port                                  = (known after apply)
+      + publicly_accessible                   = false
+      + region                                = "ap-southeast-1"
+      + replica_mode                          = (known after apply)
+      + replicas                              = (known after apply)
+      + resource_id                           = (known after apply)
+      + skip_final_snapshot                   = false
+      + snapshot_identifier                   = (known after apply)
+      + status                                = (known after apply)
+      + storage_encrypted                     = true
+      + storage_throughput                    = (known after apply)
+      + storage_type                          = "gp3"
+      + tags                                  = {
+          + "Name" = "school-web-prod-mysql"
+        }
+      + tags_all                              = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-mysql"
+          + "Project"     = "school-web"
+        }
+      + timezone                              = (known after apply)
+      + upgrade_rollout_order                 = (known after apply)
+      + username                              = "wpadmin"
+      + vpc_security_group_ids                = (known after apply)
+    }
+
+  # module.database.aws_db_subnet_group.this will be created
+  + resource "aws_db_subnet_group" "this" {
+      + arn                     = (known after apply)
+      + description             = "Managed by Terraform"
+      + id                      = (known after apply)
+      + name                    = "school-web-prod-db-subnet-group"
+      + name_prefix             = (known after apply)
+      + region                  = "ap-southeast-1"
+      + subnet_ids              = (known after apply)
+      + supported_network_types = (known after apply)
+      + tags                    = {
+          + "Name" = "school-web-prod-db-subnet-group"
+        }
+      + tags_all                = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-db-subnet-group"
+          + "Project"     = "school-web"
+        }
+      + vpc_id                  = (known after apply)
+    }
+
+  # module.iam.data.aws_iam_policy_document.read_db_secret will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "read_db_secret" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "secretsmanager:GetSecretValue",
+            ]
+          + effect    = "Allow"
+          + resources = [
+              + (known after apply),
+            ]
+        }
+    }
+
+  # module.iam.aws_iam_instance_profile.app will be created
+  + resource "aws_iam_instance_profile" "app" {
+      + arn         = (known after apply)
+      + create_date = (known after apply)
+      + id          = (known after apply)
+      + name        = "school-web-prod-app-instance-profile"
+      + name_prefix = (known after apply)
+      + path        = "/"
+      + role        = "school-web-prod-app-role"
+      + tags_all    = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "school-web"
+        }
+      + unique_id   = (known after apply)
+    }
+
+  # module.iam.aws_iam_role.app will be created
+  + resource "aws_iam_role" "app" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "school-web-prod-app-role"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags                  = {
+          + "Name" = "school-web-prod-app-role"
+        }
+      + tags_all              = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-app-role"
+          + "Project"     = "school-web"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.iam.aws_iam_role_policy.read_db_secret will be created
+  + resource "aws_iam_role_policy" "read_db_secret" {
+      + id          = (known after apply)
+      + name        = "school-web-prod-read-db-secret"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # module.iam.aws_iam_role_policy_attachment.ssm will be created
+  + resource "aws_iam_role_policy_attachment" "ssm" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+      + role       = "school-web-prod-app-role"
+    }
+
+  # module.network.aws_eip.nat will be created
+  + resource "aws_eip" "nat" {
+      + allocation_id        = (known after apply)
+      + arn                  = (known after apply)
+      + association_id       = (known after apply)
+      + carrier_ip           = (known after apply)
+      + customer_owned_ip    = (known after apply)
+      + domain               = "vpc"
+      + id                   = (known after apply)
+      + instance             = (known after apply)
+      + ipam_pool_id         = (known after apply)
+      + network_border_group = (known after apply)
+      + network_interface    = (known after apply)
+      + private_dns          = (known after apply)
+      + private_ip           = (known after apply)
+      + ptr_record           = (known after apply)
+      + public_dns           = (known after apply)
+      + public_ip            = (known after apply)
+      + public_ipv4_pool     = (known after apply)
+      + region               = "ap-southeast-1"
+      + tags                 = {
+          + "Name" = "school-web-prod-nat-eip"
+        }
+      + tags_all             = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-nat-eip"
+          + "Project"     = "school-web"
+        }
+    }
+
+  # module.network.aws_internet_gateway.this will be created
+  + resource "aws_internet_gateway" "this" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + owner_id = (known after apply)
+      + region   = "ap-southeast-1"
+      + tags     = {
+          + "Name" = "school-web-prod-igw"
+        }
+      + tags_all = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-igw"
+          + "Project"     = "school-web"
+        }
+      + vpc_id   = (known after apply)
+    }
+
+  # module.network.aws_nat_gateway.this will be created
+  + resource "aws_nat_gateway" "this" {
+      + allocation_id                      = (known after apply)
+      + association_id                     = (known after apply)
+      + auto_provision_zones               = (known after apply)
+      + auto_scaling_ips                   = (known after apply)
+      + availability_mode                  = (known after apply)
+      + connectivity_type                  = "public"
+      + id                                 = (known after apply)
+      + network_interface_id               = (known after apply)
+      + private_ip                         = (known after apply)
+      + public_ip                          = (known after apply)
+      + region                             = "ap-southeast-1"
+      + regional_nat_gateway_address       = (known after apply)
+      + regional_nat_gateway_auto_mode     = (known after apply)
+      + route_table_id                     = (known after apply)
+      + secondary_allocation_ids           = (known after apply)
+      + secondary_private_ip_address_count = (known after apply)
+      + secondary_private_ip_addresses     = (known after apply)
+      + subnet_id                          = (known after apply)
+      + tags                               = {
+          + "Name" = "school-web-prod-nat-gateway"
+        }
+      + tags_all                           = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-nat-gateway"
+          + "Project"     = "school-web"
+        }
+      + vpc_id                             = (known after apply)
+    }
+
+  # module.network.aws_network_acl.app will be created
+  + resource "aws_network_acl" "app" {
+      + arn        = (known after apply)
+      + egress     = [
+          + {
+              + action          = "allow"
+              + cidr_block      = "0.0.0.0/0"
+              + from_port       = 443
+              + protocol        = "tcp"
+              + rule_no         = 110
+              + to_port         = 443
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + action          = "allow"
+              + cidr_block      = "0.0.0.0/0"
+              + from_port       = 80
+              + protocol        = "tcp"
+              + rule_no         = 100
+              + to_port         = 80
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + action          = "allow"
+              + cidr_block      = "10.0.0.0/16"
+              + from_port       = 1024
+              + protocol        = "tcp"
+              + rule_no         = 130
+              + to_port         = 65535
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + action          = "allow"
+              + cidr_block      = "10.0.0.0/16"
+              + from_port       = 3306
+              + protocol        = "tcp"
+              + rule_no         = 120
+              + to_port         = 3306
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + id         = (known after apply)
+      + ingress    = [
+          + {
+              + action          = "allow"
+              + cidr_block      = "0.0.0.0/0"
+              + from_port       = 1024
+              + protocol        = "tcp"
+              + rule_no         = 110
+              + to_port         = 65535
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + action          = "allow"
+              + cidr_block      = "10.0.0.0/16"
+              + from_port       = 80
+              + protocol        = "tcp"
+              + rule_no         = 100
+              + to_port         = 80
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + owner_id   = (known after apply)
+      + region     = "ap-southeast-1"
+      + subnet_ids = (known after apply)
+      + tags       = {
+          + "Name" = "school-web-prod-app-nacl"
+        }
+      + tags_all   = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-app-nacl"
+          + "Project"     = "school-web"
+        }
+      + vpc_id     = (known after apply)
+    }
+
+  # module.network.aws_network_acl.db will be created
+  + resource "aws_network_acl" "db" {
+      + arn        = (known after apply)
+      + egress     = (known after apply)
+      + id         = (known after apply)
+      + ingress    = (known after apply)
+      + owner_id   = (known after apply)
+      + region     = "ap-southeast-1"
+      + subnet_ids = (known after apply)
+      + tags       = {
+          + "Name" = "school-web-prod-db-nacl"
+        }
+      + tags_all   = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-db-nacl"
+          + "Project"     = "school-web"
+        }
+      + vpc_id     = (known after apply)
+    }
+
+  # module.network.aws_network_acl.this will be created
+  + resource "aws_network_acl" "this" {
+      + arn        = (known after apply)
+      + egress     = [
+          + {
+              + action          = "allow"
+              + cidr_block      = "0.0.0.0/0"
+              + from_port       = 1024
+              + protocol        = "tcp"
+              + rule_no         = 120
+              + to_port         = 65535
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + action          = "allow"
+              + cidr_block      = "0.0.0.0/0"
+              + from_port       = 443
+              + protocol        = "tcp"
+              + rule_no         = 110
+              + to_port         = 443
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + action          = "allow"
+              + cidr_block      = "0.0.0.0/0"
+              + from_port       = 80
+              + protocol        = "tcp"
+              + rule_no         = 100
+              + to_port         = 80
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + id         = (known after apply)
+      + ingress    = [
+          + {
+              + action          = "allow"
+              + cidr_block      = "0.0.0.0/0"
+              + from_port       = 1024
+              + protocol        = "tcp"
+              + rule_no         = 120
+              + to_port         = 65535
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + action          = "allow"
+              + cidr_block      = "0.0.0.0/0"
+              + from_port       = 443
+              + protocol        = "tcp"
+              + rule_no         = 100
+              + to_port         = 443
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + action          = "allow"
+              + cidr_block      = "10.0.0.0/16"
+              + from_port       = 80
+              + protocol        = "tcp"
+              + rule_no         = 110
+              + to_port         = 80
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + owner_id   = (known after apply)
+      + region     = "ap-southeast-1"
+      + subnet_ids = (known after apply)
+      + tags       = {
+          + "Name" = "school-web-prod-nacl"
+        }
+      + tags_all   = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-nacl"
+          + "Project"     = "school-web"
+        }
+      + vpc_id     = (known after apply)
+    }
+
+  # module.network.aws_network_acl_rule.db_egress_mysql[0] will be created
+  + resource "aws_network_acl_rule" "db_egress_mysql" {
+      + cidr_block     = "10.0.10.0/24"
+      + egress         = true
+      + from_port      = 1024
+      + id             = (known after apply)
+      + network_acl_id = (known after apply)
+      + protocol       = "tcp"
+      + region         = "ap-southeast-1"
+      + rule_action    = "allow"
+      + rule_number    = 100
+      + to_port        = 65535
+    }
+
+  # module.network.aws_network_acl_rule.db_egress_mysql[1] will be created
+  + resource "aws_network_acl_rule" "db_egress_mysql" {
+      + cidr_block     = "10.0.11.0/24"
+      + egress         = true
+      + from_port      = 1024
+      + id             = (known after apply)
+      + network_acl_id = (known after apply)
+      + protocol       = "tcp"
+      + region         = "ap-southeast-1"
+      + rule_action    = "allow"
+      + rule_number    = 101
+      + to_port        = 65535
+    }
+
+  # module.network.aws_network_acl_rule.db_ingress_mysql[0] will be created
+  + resource "aws_network_acl_rule" "db_ingress_mysql" {
+      + cidr_block     = "10.0.10.0/24"
+      + egress         = false
+      + from_port      = 3306
+      + id             = (known after apply)
+      + network_acl_id = (known after apply)
+      + protocol       = "tcp"
+      + region         = "ap-southeast-1"
+      + rule_action    = "allow"
+      + rule_number    = 100
+      + to_port        = 3306
+    }
+
+  # module.network.aws_network_acl_rule.db_ingress_mysql[1] will be created
+  + resource "aws_network_acl_rule" "db_ingress_mysql" {
+      + cidr_block     = "10.0.11.0/24"
+      + egress         = false
+      + from_port      = 3306
+      + id             = (known after apply)
+      + network_acl_id = (known after apply)
+      + protocol       = "tcp"
+      + region         = "ap-southeast-1"
+      + rule_action    = "allow"
+      + rule_number    = 101
+      + to_port        = 3306
+    }
+
+  # module.network.aws_route_table.app will be created
+  + resource "aws_route_table" "app" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "ap-southeast-1"
+      + route            = [
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + nat_gateway_id             = (known after apply)
+                # (12 unchanged attributes hidden)
+            },
+        ]
+      + tags             = {
+          + "Name" = "school-web-prod-app-rt"
+        }
+      + tags_all         = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-app-rt"
+          + "Project"     = "school-web"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.network.aws_route_table.db will be created
+  + resource "aws_route_table" "db" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "ap-southeast-1"
+      + route            = (known after apply)
+      + tags             = {
+          + "Name" = "school-web-prod-db-rt"
+        }
+      + tags_all         = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-db-rt"
+          + "Project"     = "school-web"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.network.aws_route_table.public will be created
+  + resource "aws_route_table" "public" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "ap-southeast-1"
+      + route            = [
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + gateway_id                 = (known after apply)
+                # (12 unchanged attributes hidden)
+            },
+        ]
+      + tags             = {
+          + "Name" = "school-web-prod-public-rt"
+        }
+      + tags_all         = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-public-rt"
+          + "Project"     = "school-web"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.network.aws_route_table_association.app[0] will be created
+  + resource "aws_route_table_association" "app" {
+      + id             = (known after apply)
+      + region         = "ap-southeast-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.aws_route_table_association.app[1] will be created
+  + resource "aws_route_table_association" "app" {
+      + id             = (known after apply)
+      + region         = "ap-southeast-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.aws_route_table_association.db[0] will be created
+  + resource "aws_route_table_association" "db" {
+      + id             = (known after apply)
+      + region         = "ap-southeast-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.aws_route_table_association.db[1] will be created
+  + resource "aws_route_table_association" "db" {
+      + id             = (known after apply)
+      + region         = "ap-southeast-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.aws_route_table_association.public[0] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + region         = "ap-southeast-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.aws_route_table_association.public[1] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + region         = "ap-southeast-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.aws_subnet.app[0] will be created
+  + resource "aws_subnet" "app" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.10.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "ap-southeast-1"
+      + tags                                           = {
+          + "Name" = "school-web-prod-app-subnet-1"
+        }
+      + tags_all                                       = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-app-subnet-1"
+          + "Project"     = "school-web"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.network.aws_subnet.app[1] will be created
+  + resource "aws_subnet" "app" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.11.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "ap-southeast-1"
+      + tags                                           = {
+          + "Name" = "school-web-prod-app-subnet-2"
+        }
+      + tags_all                                       = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-app-subnet-2"
+          + "Project"     = "school-web"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.network.aws_subnet.db[0] will be created
+  + resource "aws_subnet" "db" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.20.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "ap-southeast-1"
+      + tags                                           = {
+          + "Name" = "school-web-prod-db-subnet-1"
+        }
+      + tags_all                                       = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-db-subnet-1"
+          + "Project"     = "school-web"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.network.aws_subnet.db[1] will be created
+  + resource "aws_subnet" "db" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.21.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "ap-southeast-1"
+      + tags                                           = {
+          + "Name" = "school-web-prod-db-subnet-2"
+        }
+      + tags_all                                       = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-db-subnet-2"
+          + "Project"     = "school-web"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.network.aws_subnet.public[0] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.0.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "ap-southeast-1"
+      + tags                                           = {
+          + "Name" = "school-web-prod-public-subnet-1"
+        }
+      + tags_all                                       = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-public-subnet-1"
+          + "Project"     = "school-web"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.network.aws_subnet.public[1] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.1.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "ap-southeast-1"
+      + tags                                           = {
+          + "Name" = "school-web-prod-public-subnet-2"
+        }
+      + tags_all                                       = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-public-subnet-2"
+          + "Project"     = "school-web"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.network.aws_vpc.this will be created
+  + resource "aws_vpc" "this" {
+      + arn                                  = (known after apply)
+      + cidr_block                           = "10.0.0.0/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_dns_hostnames                 = true
+      + enable_dns_support                   = true
+      + enable_network_address_usage_metrics = (known after apply)
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + owner_id                             = (known after apply)
+      + region                               = "ap-southeast-1"
+      + tags                                 = {
+          + "Name" = "school-web-prod-vpc"
+        }
+      + tags_all                             = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-vpc"
+          + "Project"     = "school-web"
+        }
+    }
+
+  # module.security.aws_security_group.alb will be created
+  + resource "aws_security_group" "alb" {
+      + arn                    = (known after apply)
+      + description            = "Application Load Balancer: HTTPS from CloudFront only"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "school-web-prod-alb-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "ap-southeast-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "school-web-prod-alb-sg"
+        }
+      + tags_all               = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-alb-sg"
+          + "Project"     = "school-web"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.security.aws_security_group.app will be created
+  + resource "aws_security_group" "app" {
+      + arn                    = (known after apply)
+      + description            = "WordPress EC2 instances: HTTP from ALB only"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "school-web-prod-app-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "ap-southeast-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "school-web-prod-app-sg"
+        }
+      + tags_all               = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-app-sg"
+          + "Project"     = "school-web"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.security.aws_security_group.db will be created
+  + resource "aws_security_group" "db" {
+      + arn                    = (known after apply)
+      + description            = "RDS: MySQL from WordPress EC2 instances only"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "school-web-prod-db-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "ap-southeast-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "school-web-prod-db-sg"
+        }
+      + tags_all               = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "school-web-prod-db-sg"
+          + "Project"     = "school-web"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.alb_http_to_app will be created
+  + resource "aws_vpc_security_group_egress_rule" "alb_http_to_app" {
+      + arn                          = (known after apply)
+      + description                  = "HTTP to WordPress EC2 instances from ALB"
+      + from_port                    = 80
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "ap-southeast-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "school-web"
+        }
+      + to_port                      = 80
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.app_http_to_internet will be created
+  + resource "aws_vpc_security_group_egress_rule" "app_http_to_internet" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "HTTP out via NAT for package repositories and updates"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "ap-southeast-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "school-web"
+        }
+      + to_port                = 80
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.app_https_to_internet will be created
+  + resource "aws_vpc_security_group_egress_rule" "app_https_to_internet" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "HTTPS to internet from WordPress EC2 instances"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "ap-southeast-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "school-web"
+        }
+      + to_port                = 443
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.app_mysql_to_db will be created
+  + resource "aws_vpc_security_group_egress_rule" "app_mysql_to_db" {
+      + arn                          = (known after apply)
+      + description                  = "MySQL to RDS from WordPress EC2 instances"
+      + from_port                    = 3306
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "ap-southeast-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "school-web"
+        }
+      + to_port                      = 3306
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.alb_https_from_cloudfront will be created
+  + resource "aws_vpc_security_group_ingress_rule" "alb_https_from_cloudfront" {
+      + arn                    = (known after apply)
+      + description            = "HTTPS from CloudFront edge locations"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + prefix_list_id         = "pl-31a34658"
+      + region                 = "ap-southeast-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "school-web"
+        }
+      + to_port                = 443
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.app_http_from_alb will be created
+  + resource "aws_vpc_security_group_ingress_rule" "app_http_from_alb" {
+      + arn                          = (known after apply)
+      + description                  = "HTTP from ALB to WordPress EC2 instances"
+      + from_port                    = 80
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "ap-southeast-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "school-web"
+        }
+      + to_port                      = 80
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.db_mysql_from_app will be created
+  + resource "aws_vpc_security_group_ingress_rule" "db_mysql_from_app" {
+      + arn                          = (known after apply)
+      + description                  = "MySQL from WordPress EC2 instances to RDS"
+      + from_port                    = 3306
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "ap-southeast-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "school-web"
+        }
+      + to_port                      = 3306
+    }
+
+Plan: 54 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + acm_validation_records_alb        = [
+      + {
+          + domain_name           = "school.example.com"
+          + resource_record_name  = (known after apply)
+          + resource_record_type  = (known after apply)
+          + resource_record_value = (known after apply)
+        },
+    ]
+  + acm_validation_records_cloudfront = [
+      + {
+          + domain_name           = "school.example.com"
+          + resource_record_name  = (known after apply)
+          + resource_record_type  = (known after apply)
+          + resource_record_value = (known after apply)
+        },
+    ]
+  + alb_dns_name                      = (known after apply)
+  + asg_name                          = (known after apply)
+  + cloudfront_distribution_id        = (known after apply)
+  + cloudfront_domain_name            = (known after apply)
+  + db_endpoint                       = (known after apply)
+  + db_secret_arn                     = (known after apply)
+  + vpc_id                            = (known after apply)
+
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
