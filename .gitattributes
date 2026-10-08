@@ -1,0 +1,3 @@
+# The start-up script runs on Linux and must keep LF line endings on every machine
+*.tftpl text eol=lf
+*.sh    text eol=lf
