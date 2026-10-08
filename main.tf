@@ -81,3 +81,12 @@ module "compute" {
   target_group_arn      = module.alb.target_group_arn
 
 }
+
+module "cdn" {
+  source = "./modules/cdn"
+
+  name_prefix     = local.name_prefix
+  domain_name     = var.domain_name
+  certificate_arn = module.acm_cloudfront.certificate_arn
+  alb_dns_name    = module.alb.alb_dns_name
+}
